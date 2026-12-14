@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電影文本｜文化混雜與中心邊陲（版面草稿）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== 色彩與字體：之後配合組員網頁，只要改這一區 ===== */
+:root{
+  --bg:#0b0a1f; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+  --text:#ecebff; --muted:#a9a6d6;
+  --pink:#ff5fa8; --cyan:#4ee3ff; --gold:#ffd166; --violet:#9b6bff;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);line-height:1.9;background:var(--bg);
+  background-image:radial-gradient(900px 500px at 15% -5%,rgba(155,107,255,.35),transparent 60%),
+                   radial-gradient(800px 500px at 100% 20%,rgba(255,95,168,.22),transparent 60%),
+                   radial-gradient(900px 600px at 0% 70%,rgba(78,227,255,.14),transparent 60%);
+  background-attachment:fixed}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(11,10,31,.75);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav b{white-space:nowrap;margin-right:10px;font-weight:900}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:4px 12px;border-radius:99px}
+nav a:hover,nav a.on{background:var(--card);color:var(--text)}
+
+header.hero{padding:90px 0 30px}
+.kicker{color:var(--pink);font-weight:700;letter-spacing:.2em;font-size:13px}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.3;margin:10px 0 20px;font-weight:900;
+  background:linear-gradient(90deg,#fff,var(--pink) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:840px;color:#d9d7ff;font-size:17px}
+
+section{padding:64px 0 10px}
+h2{font-size:clamp(22px,3vw,32px);line-height:1.4;margin:0 0 16px;font-weight:900}
+p.body{max-width:840px;color:#d9d7ff;margin-bottom:14px}
+.hint{color:var(--muted);font-size:14px}
+
+/* ===== 對照圖（靜態） ===== */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:20px 0 26px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.cmp figure{display:flex;flex-direction:column;background:#000}
+.cmp figure+figure{border-left:1px solid var(--line)}
+.cmp img{display:block;width:100%;height:250px;object-fit:cover}
+.cmp.tall img{object-fit:contain;background:#14121f}
+.cmp figcaption,.shot figcaption{padding:8px 12px;font-size:13px;color:var(--muted);background:rgba(10,9,30,.92);flex:1}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:0 10px;border-radius:99px;color:#12102e;margin-right:6px}
+.tag.kr{background:var(--gold)}.tag.us{background:var(--cyan)}.tag.film{background:var(--pink)}
+.shot{margin:20px 0 26px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;max-width:860px}
+.shot img{display:block;width:100%;height:auto}
+
+/* ===== 唯一的互動：三位主角圖（滿版放大） ===== */
+.stagewrap{margin:20px 0 30px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.pic{position:relative}
+.pic img.base{display:block;width:100%;height:auto}
+/* 亮點：空心小圈，不遮住服飾 */
+.dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:transparent;cursor:pointer;border-radius:50%;outline:none;z-index:2}
+.dot::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;
+  border:2.5px solid #fff;background:transparent;box-shadow:0 0 0 1.5px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(0,0,0,.35);transition:.15s}
+.dot::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:ping 2s infinite}
+.dot:hover::before,.dot.on::before{width:30px;height:30px;margin:-15px 0 0 -15px;border-color:var(--gold)}
+.dot:focus-visible::before{border-color:var(--gold)}
+.hide-dots .dot{display:none}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.tip{position:absolute;pointer-events:none;background:rgba(10,9,30,.92);border:1px solid var(--line);padding:2px 10px;border-radius:8px;font-size:13px;white-space:nowrap;transform:translate(-50%,-190%);opacity:0;transition:.15s;z-index:4}
+.tip.show{opacity:1}
+.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;font-size:13px;color:var(--muted);background:rgba(0,0,0,.55)}
+.legend button{font:inherit;font-size:12px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 12px;cursor:pointer}
+.legend button:hover{border-color:var(--gold)}
+
+/* 點選亮點後，從圖片下方滑出說明卡 */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:rgba(10,9,30,.94);border-top:1px solid var(--line);padding:16px 20px;
+  display:none;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:20px;z-index:5;max-height:56%;overflow:auto}
+.sheet.open{display:grid}
+.sheet .close{position:absolute;right:10px;top:8px;border:0;background:var(--card);color:var(--text);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px}
+.sheet h4{margin:8px 0 0;font-size:20px;line-height:1.4}
+.sheet .ko{color:var(--muted);font-size:13px;margin-bottom:6px}
+.sheet dl{display:grid;gap:8px;margin-top:6px}
+.sheet dt{font-size:12px;font-weight:700;color:var(--pink);letter-spacing:.1em}
+.sheet dd{font-size:14px;line-height:1.7}
+.refs{display:grid;gap:10px;grid-auto-flow:column;grid-auto-columns:1fr;align-items:start}
+.ref{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.ref img{display:block;width:100%;height:190px;object-fit:cover}
+.ref figcaption{padding:5px 10px;font-size:12px;color:var(--muted);background:rgba(10,9,30,.92)}
+
+footer{padding:50px 0 80px;color:var(--muted);font-size:13px}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){
+  .sheet{position:static;max-height:none;grid-template-columns:1fr;border-top:1px solid var(--line)}
+  .refs{grid-auto-flow:row}
+  .ref img{height:auto;max-height:240px}
+  .cmp{grid-template-columns:1fr}.cmp figure+figure{border-left:0;border-top:1px solid var(--line)}
+  .cmp img{height:auto;max-height:300px}
+}
+@media(prefers-reduced-motion:reduce){.dot::after{animation:none}.reveal{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>全球流行文化</b>
+  <a href="#top">簡介</a><a href="#a">一、傳統民俗</a><a href="#b">二、飲食與空間</a><a href="#c">三、結語</a><a href="#src">資料來源</a>
+</div></nav>
+
+<header class="hero wrap" id="top">
+  <div class="kicker">電影文本分析</div>
+  <h1>從《KPop 獵魔女團》電影文本<br>看文化混雜與中心邊陲</h1>
+  <p class="lead">若我們仔細看電影裡的畫面細節，就會發現主創團隊並不是原封不動地複製韓國文化，而是把「韓國在地符號」與「好萊塢流行語彙」重新拼貼，不僅呈現了明顯的「文化混雜」，也透過亞洲流行文化的「逆向文化流動」，鬆動了過去全球流行文化裡單向的「中心與邊陲」關係。</p>
+</header>
+
+<main class="wrap">
+
+<!-- ========== 一 ========== -->
+<section id="a" class="reveal">
+  <h2>一、傳統民俗的視覺轉譯</h2>
+  <p class="body">電影將許多韓國傳統民俗與民間信仰重新包裝，轉化為奇幻設定與偶像舞台概念。在服飾與藝術原型上，古代獵魔人借鏡韓國傳統民俗歌舞與巫俗意象，保留了寬檐黑帽、五彩珠串與傳統韓服；朝鮮民畫《鵲虎圖》裡的老虎與喜鵲，則被改造成好萊塢動畫標配的動物夥伴。</p>
+
+  <div class="cmp">
+    <figure><img src="img/ref-performer.jpg" alt=""><figcaption><span class="tag kr">韓國</span>傳統服飾：帽子與五彩珠串（來源待補）</figcaption></figure>
+    <figure><img src="img/film-hunters.jpg" alt=""><figcaption><span class="tag film">電影</span>古代獵魔人三人組</figcaption></figure>
+  </div>
+  <div class="cmp tall">
+    <figure><img src="img/ref-minhwa.jpg" alt=""><figcaption><span class="tag kr">韓國</span>朝鮮民畫《鵲虎圖》</figcaption></figure>
+    <figure><img src="img/film-tiger.jpg" alt=""><figcaption><span class="tag film">電影</span>電影中的老虎與喜鵲</figcaption></figure>
+  </div>
+
+  <p class="body">這股轉譯同樣延伸到現代偶像的服裝與武器上：女主角團在美式短版服中融入傳統「丹青（단청）」紋樣（以刺繡呈現）與韓服「領口鑲邊（깃）」，並將韓服的宮廷佩飾「流蘇（노리개）」化為武器，反派男團則穿上黑色韓服長袍、頭戴傳統黑笠，取材自韓國民間信仰中引渡亡魂的「陰間使者（저승사자）」。</p>
+  <p class="hint">▶ 點選人物身上的小圈圈，看看它對應的韓國文化；覺得圈圈擋到服飾，可以按圖片下方的「隱藏亮點」。</p>
+
+  <div class="stagewrap" id="stage-idol"></div>
+
+  <div class="cmp">
+    <figure><img src="img/ref-jeoseung.jpg" alt=""><figcaption><span class="tag kr">韓國</span>陰間使者（저승사자）形象（來源待補）</figcaption></figure>
+    <figure><img src="img/film-saja.jpg" alt=""><figcaption><span class="tag film">電影</span>反派男團 Saja Boys</figcaption></figure>
+  </div>
+
+  <p class="body">這些調整讓不熟悉韓國文化的全球觀眾，也能透過熟悉的美式語彙讀懂韓國符號，同時也讓角色與造型更容易延伸成商品。不過，轉譯也意味著取捨：巫俗以歌舞驅魔的儀式被轉成偶像舞台上的演出，引渡亡魂的陰間使者成為造型帥氣的偶像男團，傳統符號的視覺被保留下來，原有的儀式與信仰脈絡卻被淡化。</p>
+</section>
+
+<!-- ========== 二 ========== -->
+<section id="b" class="reveal">
+  <h2>二、日常飲食與空間的美韓文化拼貼</h2>
+  <p class="body">除了傳統符號的改編，電影在現代飲食與場景設計上，也直接把韓國日常與美式流行文化並置在同一個畫面裡。</p>
+
+  <p class="body">在餐桌細節上，一邊是紫菜包飯、血腸與魚板串等道地韓式街頭小吃，旁邊卻擺著美式「漢堡口味（Hamburger）」杯麵。</p>
+  <figure class="shot"><img src="img/scene-food.jpg" alt="電影中的餐桌場景"><figcaption><span class="tag film">電影</span>電影畫面（Netflix／Sony Pictures Animation）</figcaption></figure>
+
+  <p class="body">在空間場景的設計上，也能看到同樣鮮明的文化拼貼：工作室門上貼著韓國「출입금지（禁止進入）」警告牌，一旁卻纏著美式「KEEP OUT!」警戒線；牆面更把男團照片釘在中央，周圍貼滿美式風格的手繪塗鴉與英文標語（如 LIARS、UR NOT SO HOT），在單一畫面裡就呈現出鮮明的文化拼貼。</p>
+  <figure class="shot"><img src="img/scene-room.jpg" alt="電影中的工作室場景"><figcaption><span class="tag film">電影</span>電影畫面（Netflix／Sony Pictures Animation）</figcaption></figure>
+
+  <p class="body">把韓國日常與美式語彙放進同一個畫面，目的是讓不同市場的觀眾都能在場景裡找到熟悉的線索，降低進入韓國文化的門檻。這也是中心與邊陲互動的縮影：邊陲的日常，往往需要透過中心的語彙，才能被全球觀眾讀懂。</p>
+</section>
+
+<!-- ========== 三 ========== -->
+<section id="c" class="reveal">
+  <h2>三、結語</h2>
+  <p class="body">這些文化拼貼不是誰取代誰，而是兩種語彙互相需要：韓國符號提供辨識度與故事根基，美式語彙則讓這些符號被全球觀眾讀懂。</p>
+  <p class="body">這種混雜也透露了中心與邊陲關係的改變。一方面，中心的痕跡仍在文本裡：韓國符號被包成好萊塢動畫熟悉的樣子。另一方面，故事的世界觀、角色造型與核心設定，都建立在韓國傳統符號與偶像文化之上，昔日位於邊陲的亞洲流行文化，不再只是被再現的素材，而是能走進西方主流視野的內容。</p>
+  <p class="body">因此，中心與邊陲在這部電影裡不是「誰壓過誰」，而是互相依賴：中心提供讓內容被看懂的語彙，邊陲提供讓作品有靈魂的素材。單向的「中心→邊陲」已不足以解釋這個現象，但邊陲被接納的方式，仍然帶著中心的標準。</p>
+</section>
+
+<section id="src" class="reveal">
+  <h2>資料來源</h2>
+  <p class="body hint">（待補：電影畫面時間碼、導演訪談等連結；每張「韓國真實圖片」與電影截圖的來源請逐張記錄。）</p>
+</section>
+</main>
+
+<footer class="wrap">全球流行文化期末專題｜第六組　電影文本分析章節版面草稿，可直接把 <code>&lt;main&gt;</code> 內的區塊搬進組員頁面。</footer>
+
+<script>
+/* ============================================================
+   【資料區】三位主角圖的亮點。改文字、座標、圖片都在這裡。
+   x / y = 亮點在圖上的位置（百分比）；網址加 ?edit=1，點圖片可顯示座標
+   ============================================================ */
+const STAGE={
+  img:"img/hero-huntrx.png",alt:"HUNTR/X 三位主角宣傳圖",
+  credit:"圖：HUNTR/X 宣傳劇照（Netflix／Sony Pictures Animation）",
+  spots:[
+   {x:24.5,y:19.5,label:"左｜飛刀",title:"飛刀（流蘇化為武器）",ko:"Norigae → Weapon",
+    rows:[["韓國原型","韓服的宮廷佩飾「流蘇（노리개）」：以結繩與流蘇製成。"],["電影中的對應","左邊女生的武器：宮廷佩飾被化為武器。"]],
+    imgs:[{src:"img/film-norigae-blade.jpg",cap:"電影畫面：帶有結繩與流蘇的武器"},{src:"img/ref-norigae.jpg",cap:"韓國真實圖片：노리개（來源待補）"}]},
+   {x:31.8,y:28.5,label:"左｜衣領",title:"領口鑲邊（깃）",ko:"Git",
+    rows:[["韓國原型","韓服上衣（저고리）領口的鑲邊。"],["電影中的對應","左邊女生的衣領。"]],
+    imgs:[{src:"img/ref-git.jpg",cap:"韓國真實圖片：韓服領口（來源待補）"}]},
+   {x:54,y:22,label:"中｜衣服",title:"丹青（단청）紋樣",ko:"Dancheong",
+    rows:[["韓國原型","韓國傳統宮殿、寺廟建築上的彩繪紋樣。"],["電影中的對應","中間女生的衣服上的紋樣刺繡。"]],
+    imgs:[{src:"img/ref-dancheong.jpg",cap:"韓國真實圖片：丹青彩繪（來源待補）"}]},
+   {x:43,y:43,label:"中｜吊飾",title:"流蘇（노리개）",ko:"Norigae",
+    rows:[["韓國原型","韓服的宮廷佩飾：以結繩與流蘇製成。"],["電影中的對應","中間女生的吊飾。"]],
+    imgs:[{src:"img/ref-norigae.jpg",cap:"韓國真實圖片：노리개（來源待補）"}]},
+   {x:69,y:46,label:"右｜吊飾",title:"流蘇（노리개）",ko:"Norigae",
+    rows:[["韓國原型","韓服的宮廷佩飾：以結繩與流蘇製成。"],["電影中的對應","右邊女生的吊飾。"]],
+    imgs:[{src:"img/ref-norigae.jpg",cap:"韓國真實圖片：노리개（來源待補）"}]}
+  ]
+};
+
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+(function(){
+  const mount=document.getElementById('stage-idol');
+  mount.innerHTML=`<div class="pic"><img class="base" src="${STAGE.img}" alt="${esc(STAGE.alt)}"><div class="tip"></div><div class="sheet" aria-live="polite"></div></div>
+    <div class="legend"><span>${esc(STAGE.credit)}</span><button type="button" id="toggleDots">隱藏亮點</button></div>`;
+  const pic=mount.querySelector('.pic'),sheet=mount.querySelector('.sheet'),tip=mount.querySelector('.tip'),tg=mount.querySelector('#toggleDots');
+  const close=()=>{sheet.classList.remove('open');pic.querySelectorAll('.dot').forEach(d=>d.classList.remove('on'))};
+  const show=s=>{
+    sheet.innerHTML=`<button class="close" type="button" aria-label="關閉">✕</button>
+      <div><span class="tag kr">韓國文化</span><h4>${esc(s.title)}</h4><div class="ko">${esc(s.ko)}</div>
+      <dl>${s.rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div>
+      <div class="refs">${s.imgs.map(i=>`<figure class="ref"><img src="${i.src}" alt="${esc(i.cap)}"><figcaption>${esc(i.cap)}</figcaption></figure>`).join('')}</div>`;
+    sheet.classList.add('open');
+    sheet.querySelector('.close').addEventListener('click',close);
+  };
+  STAGE.spots.forEach(s=>{
+    const b=document.createElement('button');
+    b.className='dot';b.style.left=s.x+'%';b.style.top=s.y+'%';b.setAttribute('aria-label',s.label);
+    const showTip=()=>{tip.textContent=s.label;tip.style.left=s.x+'%';tip.style.top=s.y+'%';tip.classList.add('show')};
+    b.addEventListener('mouseenter',showTip);b.addEventListener('focus',showTip);
+    b.addEventListener('mouseleave',()=>tip.classList.remove('show'));
+    b.addEventListener('click',e=>{e.stopPropagation();show(s);showTip();
+      pic.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d===b))});
+    pic.insertBefore(b,tip);
+  });
+  tg.addEventListener('click',()=>{const h=pic.classList.toggle('hide-dots');tg.textContent=h?'顯示亮點':'隱藏亮點';tip.classList.remove('show')});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  if(location.search.includes('edit=1')){
+    pic.addEventListener('click',e=>{if(e.target.closest('.dot')||e.target.closest('.sheet'))return;const r=pic.getBoundingClientRect();
+      tip.textContent=`x:${((e.clientX-r.left)/r.width*100).toFixed(1)} y:${((e.clientY-r.top)/r.height*100).toFixed(1)}`;
+      tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.classList.add('show')});
+  }
+})();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.04});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('nav a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('header[id],section[id]').forEach(s=>so.observe(s));
+</script>
+</body>
+</html>
